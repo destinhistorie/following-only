@@ -1,21 +1,239 @@
 {
-  "date": "2026-12-04",
-  "label": "12月4日（金）",
-  "items": [
-    {"id":"boj","cat":"economy","title":"日銀、市場の混乱がないか見極めて利上げを最終判断へ","summary":"日本銀行は、金融市場に急な混乱が起きていないかを確認したうえで、政策金利を引き上げるかどうかを最終判断する見通しだと報じられています。","point":"利上げとなれば住宅ローンや預金金利にも波及します。","source":"時事通信（まとめ経由）","url":"https://happylnk.substack.com/p/72026124"},
-    {"id":"us-stocks","cat":"economy","title":"米株が下落、雇用統計の弱さとAI株への警戒が重なる","summary":"雇用統計が予想を下回り、AI関連株への不安も広がって米国株が下げました。ナスダック100は一時2.7%下落。それでも来週のFOMCでの利上げ予想は残っているとされます。","point":"景気減速と利上げ観測が同時に走る、読みにくい相場です。","source":"Bloomberg","url":"https://www.bloomberg.com/news/articles/2026-12-03/stock-market-today-dow-s-p-live-updates"},
-    {"id":"btc","cat":"economy","title":"ビットコインが5万ドルに向けて下落","summary":"量子計算機が暗号を破るのではという警戒から、投資家が「耐量子」をうたう資産へ移っているとの見方が出ており、ビットコインは5万ドル方向へ値を下げたと報じられています。","point":"AIや量子技術の話題が、暗号資産の値動きにも影響し始めています。","source":"KioskNews","url":"https://kiosknews.app/article/950f60427a8d9f08"},
-    {"id":"fugaku","cat":"tech","title":"スパコン「富岳」が不正アクセス被害、運用を停止して調査","summary":"理化学研究所のスーパーコンピューター「富岳」が不正アクセスを受け、利用者情報が流出した可能性があります。運用を止めて影響を調べており、新たな安全対策をとってから再開するとしています。","point":"国の研究基盤が狙われたことで、研究機関のセキュリティが改めて問われます。","source":"まとめ記事","url":"https://happylnk.substack.com/p/72026124"},
-    {"id":"nvidia","cat":"tech","title":"エヌビディアのファンCEO、上院公聴会後に法的・投資家リスクが高まる","summary":"米上院の公聴会で厳しい追及を受けたジェンスン・ファン氏について、専門家からは法的リスクや投資家からの圧力が強まるとの分析が出ています。半導体の海外流出をめぐる質疑が焦点になりました。","point":"AI半導体の最大手への規制圧力は、AI株全体の空気を左右します。","source":"KioskNews","url":"https://kiosknews.app/article/950f60427a8d9f08"},
-    {"id":"semi","cat":"tech","title":"半導体製造装置の世界出荷額、7〜9月期に過去最高","summary":"業界団体SEMIの報告で、2026年第3四半期の半導体製造装置の世界出荷額が過去最高を記録したことが示されました。AI向け需要が工場投資を押し上げています。","point":"株価が揺れても、AI向けの設備投資そのものはまだ伸びています。","source":"AI Weekly","url":"https://aiweekly.co/ai-news-today"},
-    {"id":"cooljapan","cat":"japan","title":"クールジャパン機構「速やかに廃止を」経産省の有識者会議","summary":"経済産業省の有識者会議は3日、官民ファンド「クールジャパン機構」について、速やかな廃止を求める最終とりまとめを公表しました。","point":"税金を使った官民ファンドの成果が問われた形です。","source":"まとめ記事","url":"https://happylnk.substack.com/p/72026124"},
-    {"id":"russia-blast","cat":"world","title":"ロシアの核研究センターで弾薬が爆発、5人死亡","summary":"ロシアの核関連の研究施設で弾薬の爆発があり、5人が死亡したと複数の欧州メディアが伝えています。","point":"核関連施設での事故として、周辺国も情報を注視しています。","source":"Euronews","url":"https://www.euronews.com/video/2026/12/04/latest-news-bulletin-december-4th-2026-evening"},
-    {"id":"rubio","cat":"world","title":"ルビオ米国務長官「ロシアは和平交渉に本気でない」とNATOに","summary":"ルビオ米国務長官がNATO関係者に対し、ロシアはウクライナとの和平交渉を真剣に進めていないとの見方を示したと報じられています。","point":"停戦への道筋は、まだ見えていません。","source":"KioskNews","url":"https://kiosknews.app/article/950f60427a8d9f08"},
-    {"id":"eu-visa","cat":"world","title":"EU、ロシア人観光客へのビザ発給を制限することで合意","summary":"欧州連合（EU）は、ロシアからの観光客に対するビザの発給を制限することで合意しました。","point":"ロシアへの圧力は、経済制裁から人の移動へも広がっています。","source":"Yahoo News / Euronews","url":"https://www.yahoo.com/news/world/articles/latest-news-bulletin-december-4th-060032338.html"},
-    {"id":"venezuela","cat":"world","title":"亡命中のベネズエラ野党指導者ゴンサレス氏が帰国","summary":"国外に亡命していた野党指導者エドムンド・ゴンサレス氏が、ベネズエラに帰国したと報じられています。","point":"政権側がどう対応するかで、国内情勢が大きく動く可能性があります。","source":"KioskNews","url":"https://kiosknews.app/article/950f60427a8d9f08"},
-    {"id":"hk-mu","cat":"world","title":"香港の都会大学にシステム不正侵入、影響は最大約67万人","summary":"香港都会大学（Metropolitan University）のシステムに不正な侵入があり、影響を受けた可能性のある人は約67万人にのぼるとされています。","point":"富岳と同じ日に、アジアで大学・研究機関への攻撃が相次ぎました。","source":"RTHK（新浪香港）","url":"https://portal.sina.com.hk/news-hongkong/news-realtime/rthk/2026/12/04/2006699/%E3%80%90%E9%87%8D%E6%BA%AB%E3%80%912026%E5%B9%B412%E6%9C%884%E6%97%A5%E6%96%B0%E8%81%9E%E5%A4%A9%E5%9C%B0/"},
-    {"id":"elnino","cat":"climate","title":"国連「エルニーニョは予想より長引く」","summary":"国連はエルニーニョ現象が当初の予測より長く続くと警告しました。米東海岸の一部では、暖かく雨の多い年末年始になるとの予報も出ています。","point":"日本でも暖冬や天候不順への影響が気になるところです。","source":"Yahoo News","url":"https://www.yahoo.com/news/videos/todays-top-stories-december-4-123200316.html"},
-    {"id":"m1","cat":"culture","title":"「M-1グランプリ2026」決勝進出9組が決定、決勝は12月20日","summary":"漫才日本一を決める「M-1グランプリ2026」の決勝に進む9組が発表されました。決勝は12月20日に行われます。","point":"年末の恒例行事。敗者復活戦の結果とあわせて最終の10組がそろいます。","source":"まとめ記事","url":"https://happylnk.substack.com/p/72026124"},
-    {"id":"obit","cat":"culture","title":"体操の塚原光男さん、漫画家のつのだじろうさんの訃報","summary":"「ムーンサルト」で知られる体操の塚原光男さんと、『うしろの百太郎』などで知られる漫画家のつのだじろうさんの訃報が伝えられました。","point":"スポーツと漫画、それぞれの分野で時代をつくった二人です。","source":"まとめ記事","url":"https://happylnk.substack.com/p/72026124"}
-  ]
+ "date": "2026-12-04",
+ "label": "12月4日（金）",
+ "items": [
+  {
+   "id": "boj",
+   "cat": "economy",
+   "title": "日銀、市場の混乱がないか見極めて利上げを最終判断へ",
+   "summary": "日本銀行は、金融市場に急な混乱が起きていないかを確認したうえで、政策金利を引き上げるかどうかを最終判断する見通しだと報じられています。",
+   "point": "利上げとなれば住宅ローンや預金金利にも波及します。",
+   "source": "時事通信（まとめ経由）",
+   "url": "https://happylnk.substack.com/p/72026124",
+   "photo": {
+    "src": "img/boj.jpg",
+    "credit": "yt_siden",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bank_of_Japan_Head_Office,_Tokyo_-_Aug_29,_2011.jpg",
+    "alt": "日本銀行本店"
+   }
+  },
+  {
+   "id": "us-stocks",
+   "cat": "economy",
+   "title": "米株が下落、雇用統計の弱さとAI株への警戒が重なる",
+   "summary": "雇用統計が予想を下回り、AI関連株への不安も広がって米国株が下げました。ナスダック100は一時2.7%下落。それでも来週のFOMCでの利上げ予想は残っているとされます。",
+   "point": "景気減速と利上げ観測が同時に走る、読みにくい相場です。",
+   "source": "Bloomberg",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-03/stock-market-today-dow-s-p-live-updates",
+   "photo": {
+    "src": "img/us-stocks.jpg",
+    "credit": "Arild Vågen",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_August_2017_02.jpg",
+    "alt": "ニューヨーク証券取引所"
+   }
+  },
+  {
+   "id": "btc",
+   "cat": "economy",
+   "title": "ビットコインが5万ドルに向けて下落",
+   "summary": "量子計算機が暗号を破るのではという警戒から、投資家が「耐量子」をうたう資産へ移っているとの見方が出ており、ビットコインは5万ドル方向へ値を下げたと報じられています。",
+   "point": "AIや量子技術の話題が、暗号資産の値動きにも影響し始めています。",
+   "source": "KioskNews",
+   "url": "https://kiosknews.app/article/950f60427a8d9f08",
+   "photo": {
+    "src": "img/btc.jpg",
+    "credit": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bitcoin,_Wroclaw_(P1180334).jpg",
+    "alt": "ビットコインのオブジェ"
+   }
+  },
+  {
+   "id": "fugaku",
+   "cat": "tech",
+   "title": "スパコン「富岳」が不正アクセス被害、運用を停止して調査",
+   "summary": "理化学研究所のスーパーコンピューター「富岳」が不正アクセスを受け、利用者情報が流出した可能性があります。運用を止めて影響を調べており、新たな安全対策をとってから再開するとしています。",
+   "point": "国の研究基盤が狙われたことで、研究機関のセキュリティが改めて問われます。",
+   "source": "まとめ記事",
+   "url": "https://happylnk.substack.com/p/72026124",
+   "photo": {
+    "src": "img/fugaku.jpg",
+    "credit": "Barsaka2",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:RIKEN_R-CCS_Fugaku.jpg",
+    "alt": "スーパーコンピューター富岳"
+   }
+  },
+  {
+   "id": "nvidia",
+   "cat": "tech",
+   "title": "エヌビディアのファンCEO、上院公聴会後に法的・投資家リスクが高まる",
+   "summary": "米上院の公聴会で厳しい追及を受けたジェンスン・ファン氏について、専門家からは法的リスクや投資家からの圧力が強まるとの分析が出ています。半導体の海外流出をめぐる質疑が焦点になりました。",
+   "point": "AI半導体の最大手への規制圧力は、AI株全体の空気を左右します。",
+   "source": "KioskNews",
+   "url": "https://kiosknews.app/article/950f60427a8d9f08",
+   "photo": {
+    "src": "img/nvidia.jpg",
+    "credit": "Brett Samuel",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nvidia-GPU_and_passive_cooled_VRAM.jpg",
+    "alt": "NVIDIAのGPU基板"
+   }
+  },
+  {
+   "id": "semi",
+   "cat": "tech",
+   "title": "半導体製造装置の世界出荷額、7〜9月期に過去最高",
+   "summary": "業界団体SEMIの報告で、2026年第3四半期の半導体製造装置の世界出荷額が過去最高を記録したことが示されました。AI向け需要が工場投資を押し上げています。",
+   "point": "株価が揺れても、AI向けの設備投資そのものはまだ伸びています。",
+   "source": "AI Weekly",
+   "url": "https://aiweekly.co/ai-news-today",
+   "photo": {
+    "src": "img/semi.jpg",
+    "credit": "DrHughManning",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Semiconductor_Wafer_of_Microelectronics.jpg",
+    "alt": "半導体ウェハー"
+   }
+  },
+  {
+   "id": "cooljapan",
+   "cat": "japan",
+   "title": "クールジャパン機構「速やかに廃止を」経産省の有識者会議",
+   "summary": "経済産業省の有識者会議は3日、官民ファンド「クールジャパン機構」について、速やかな廃止を求める最終とりまとめを公表しました。",
+   "point": "税金を使った官民ファンドの成果が問われた形です。",
+   "source": "まとめ記事",
+   "url": "https://happylnk.substack.com/p/72026124",
+   "photo": {
+    "src": "img/cooljapan.jpg",
+    "credit": "BlackRiver",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:METI_Japan1.jpg",
+    "alt": "経済産業省の庁舎"
+   }
+  },
+  {
+   "id": "russia-blast",
+   "cat": "world",
+   "title": "ロシアの核研究センターで弾薬が爆発、5人死亡",
+   "summary": "ロシアの核関連の研究施設で弾薬の爆発があり、5人が死亡したと複数の欧州メディアが伝えています。",
+   "point": "核関連施設での事故として、周辺国も情報を注視しています。",
+   "source": "Euronews",
+   "url": "https://www.euronews.com/video/2026/12/04/latest-news-bulletin-december-4th-2026-evening",
+   "photo": {
+    "src": "img/russia-blast.jpg",
+    "credit": "A.Savin",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_05-2012_Kremlin_22.jpg",
+    "alt": "モスクワ・クレムリン"
+   }
+  },
+  {
+   "id": "rubio",
+   "cat": "world",
+   "title": "ルビオ米国務長官「ロシアは和平交渉に本気でない」とNATOに",
+   "summary": "ルビオ米国務長官がNATO関係者に対し、ロシアはウクライナとの和平交渉を真剣に進めていないとの見方を示したと報じられています。",
+   "point": "停戦への道筋は、まだ見えていません。",
+   "source": "KioskNews",
+   "url": "https://kiosknews.app/article/950f60427a8d9f08",
+   "photo": {
+    "src": "img/rubio.jpg",
+    "credit": "Romaine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brussels-NATO_headquarters.jpg",
+    "alt": "ブリュッセルのNATO本部"
+   }
+  },
+  {
+   "id": "eu-visa",
+   "cat": "world",
+   "title": "EU、ロシア人観光客へのビザ発給を制限することで合意",
+   "summary": "欧州連合（EU）は、ロシアからの観光客に対するビザの発給を制限することで合意しました。",
+   "point": "ロシアへの圧力は、経済制裁から人の移動へも広がっています。",
+   "source": "Yahoo News / Euronews",
+   "url": "https://www.yahoo.com/news/world/articles/latest-news-bulletin-december-4th-060032338.html",
+   "photo": {
+    "src": "img/eu-visa.jpg",
+    "credit": "KenSwe72",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Berlaymont_building_Brussels.jpg",
+    "alt": "ブリュッセルの欧州委員会本部ビル"
+   }
+  },
+  {
+   "id": "venezuela",
+   "cat": "world",
+   "title": "亡命中のベネズエラ野党指導者ゴンサレス氏が帰国",
+   "summary": "国外に亡命していた野党指導者エドムンド・ゴンサレス氏が、ベネズエラに帰国したと報じられています。",
+   "point": "政権側がどう対応するかで、国内情勢が大きく動く可能性があります。",
+   "source": "KioskNews",
+   "url": "https://kiosknews.app/article/950f60427a8d9f08",
+   "photo": {
+    "src": "img/venezuela.jpg",
+    "credit": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Santiago_de_Le%C3%B3n_de_Caracas.jpg",
+    "alt": "カラカスの街並み"
+   }
+  },
+  {
+   "id": "hk-mu",
+   "cat": "world",
+   "title": "香港の都会大学にシステム不正侵入、影響は最大約67万人",
+   "summary": "香港都会大学（Metropolitan University）のシステムに不正な侵入があり、影響を受けた可能性のある人は約67万人にのぼるとされています。",
+   "point": "富岳と同じ日に、アジアで大学・研究機関への攻撃が相次ぎました。",
+   "source": "RTHK（新浪香港）",
+   "url": "https://portal.sina.com.hk/news-hongkong/news-realtime/rthk/2026/12/04/2006699/%E3%80%90%E9%87%8D%E6%BA%AB%E3%80%912026%E5%B9%B412%E6%9C%884%E6%97%A5%E6%96%B0%E8%81%9E%E5%A4%A9%E5%9C%B0/",
+   "photo": {
+    "src": "img/hk-mu.jpg",
+    "credit": "LN9267",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Metropolitan_University_Main_Campus_20-09-2021(2).jpg",
+    "alt": "香港都会大学のキャンパス"
+   }
+  },
+  {
+   "id": "elnino",
+   "cat": "climate",
+   "title": "国連「エルニーニョは予想より長引く」",
+   "summary": "国連はエルニーニョ現象が当初の予測より長く続くと警告しました。米東海岸の一部では、暖かく雨の多い年末年始になるとの予報も出ています。",
+   "point": "日本でも暖冬や天候不順への影響が気になるところです。",
+   "source": "Yahoo News",
+   "url": "https://www.yahoo.com/news/videos/todays-top-stories-december-4-123200316.html",
+   "photo": {
+    "src": "img/elnino.jpg",
+    "credit": "Jon Sullivan",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:El_nino_waves_piers_ocean_seagulls.jpg",
+    "alt": "波が打ち寄せる海辺"
+   }
+  },
+  {
+   "id": "m1",
+   "cat": "culture",
+   "title": "「M-1グランプリ2026」決勝進出9組が決定、決勝は12月20日",
+   "summary": "漫才日本一を決める「M-1グランプリ2026」の決勝に進む9組が発表されました。決勝は12月20日に行われます。",
+   "point": "年末の恒例行事。敗者復活戦の結果とあわせて最終の10組がそろいます。",
+   "source": "まとめ記事",
+   "url": "https://happylnk.substack.com/p/72026124",
+   "photo": {
+    "src": "img/m1.jpg",
+    "credit": "jerone2",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E7%AB%B9%E8%8A%B8%E8%83%BDB1%E8%A7%92%E5%BA%A7%E3%83%9F%E3%83%8B%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8_in_May_2007_(484981460).jpg",
+    "alt": "お笑い劇場の舞台"
+   }
+  },
+  {
+   "id": "obit",
+   "cat": "obit",
+   "title": "体操の塚原光男さん、漫画家のつのだじろうさんの訃報",
+   "summary": "「ムーンサルト」で知られる体操の塚原光男さんと、『うしろの百太郎』などで知られる漫画家のつのだじろうさんの訃報が伝えられました。",
+   "point": "スポーツと漫画、それぞれの分野で時代をつくった二人です。",
+   "source": "まとめ記事",
+   "url": "https://happylnk.substack.com/p/72026124"
+  }
+ ]
 }

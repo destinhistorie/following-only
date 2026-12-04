@@ -33,8 +33,15 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd400;outline-offset:2p
 .feed::-webkit-scrollbar{display:none}
 .card{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,44fr) minmax(0,56fr);background:var(--paper)}
 .art{position:relative;background:var(--c);overflow:hidden}
-.art svg{position:absolute;inset:0;width:100%;height:100%}
-.cat{position:absolute;left:16px;bottom:14px;color:#fff;font-weight:700;font-size:13px;background:rgba(0,0,0,.28);padding:4px 10px;border-radius:4px}
+.art svg,.art img{position:absolute;inset:0;width:100%;height:100%}
+.art img{object-fit:cover;background:var(--c)}
+.art.ph::before,.art.ph::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+.art.ph::before{top:0;height:110px;background:linear-gradient(rgba(0,0,0,.55),transparent)}
+.art.ph::after{bottom:0;height:70px;background:linear-gradient(transparent,rgba(0,0,0,.5))}
+.art.ph{border-bottom:5px solid var(--c)}
+.cred{position:absolute;right:10px;bottom:10px;z-index:2;max-width:55%;font-size:11px;line-height:1.35;color:rgba(255,255,255,.85);text-align:right;text-decoration:none;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.cred:hover{text-decoration:underline}
+.cat{position:absolute;z-index:2;left:16px;bottom:14px;color:#fff;font-weight:700;font-size:13px;background:rgba(0,0,0,.28);padding:4px 10px;border-radius:4px}
 .body{padding:18px 72px 70px 18px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .body h2{margin:0;font:900 clamp(22px,6.2vw,29px)/1.3 "Noto Serif JP",serif;text-wrap:balance}
 .body p{margin:0;font-size:16px}
@@ -72,7 +79,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd400;outline-offset:2p
 </head>
 <body>
 <aside class="side l"><b>タテ読みニュース</b>今日のニュースを、1画面に1本ずつ。スクロールしてめくってください。</aside>
-<aside class="side r"><kbd>↑</kbd> <kbd>↓</kbd> または <kbd>J</kbd> <kbd>K</kbd> で移動<br><kbd>S</kbd> で保存<br><br>要約は各報道をもとにしています。詳しくは各カードの出典へ。</aside>
+<aside class="side r"><kbd>↑</kbd> <kbd>↓</kbd> または <kbd>J</kbd> <kbd>K</kbd> で移動<br><kbd>S</kbd> で保存<br><br>要約は各報道をもとにしています。詳しくは各カードの出典へ。<br><br>写真は当日の現場写真ではなく、Wikimedia Commons の自由ライセンスの資料写真です。</aside>
 <div class="app">
   <header class="top">
     <div class="mast"><b>タテ読みニュース</b><span id="date">読み込み中…</span></div>
@@ -96,7 +103,8 @@ const CATS={
   economy:{name:"経済",c:"#a85a00"},
   tech:{name:"テック",c:"#0e6b7c"},
   climate:{name:"気候",c:"#2f6f3e"},
-  culture:{name:"カルチャー",c:"#c2185b"}
+  culture:{name:"カルチャー",c:"#c2185b"},
+  obit:{name:"訃報",c:"#3d3d3d"}
 };
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -126,6 +134,9 @@ function art(cat,seed){
   }else if(cat==="culture"){
     for(let i=0;i<3;i++){const x=(80+i*120+(rnd()-.5)*30).toFixed(0);g+=`<polygon points="${x},0 ${x-70},300 ${+x+70},300" fill="${w}.${i===1?22:12})"/>`}
     g+=`<rect x="0" y="250" width="400" height="50" fill="${w}.25)"/><circle cx="200" cy="205" r="26" fill="${w}.9)"/><rect x="178" y="228" width="44" height="30" rx="8" fill="${w}.9)"/>`;
+  }else if(cat==="obit"){
+    for(let i=0;i<16;i++)g+=`<ellipse cx="200" cy="105" rx="13" ry="52" fill="${w}.${i%2?55:8})" transform="rotate(${i*22.5} 200 150)"/>`;
+    g+=`<circle cx="200" cy="150" r="18" fill="${w}.95)"/>`;
   }else{
     for(let i=0;i<8;i++)g+=`<path d="M0 ${70+i*30}q50 -${(20+rnd()*25).toFixed(0)} 100 0t100 0t100 0t100 0" stroke="${w}.${i%3?3:8})" stroke-width="${i%3?3:5}" fill="none"/>`;
     g+=`<circle cx="320" cy="60" r="34" fill="#ffd400"/>`;
@@ -147,7 +158,8 @@ function render(){
   const L=list();
   feed.innerHTML=L.map((n,i)=>{const c=CATS[n.cat]||CATS.world;return `
   <article class="card" id="s-${esc(n.id)}" data-i="${i}" style="--c:${c.c||"#444"}">
-    <div class="art">${art(n.cat,i*7+n.title.length)}<span class="cat">${esc(c.name)}</span></div>
+    ${n.photo&&n.photo.src?`<div class="art ph"><img src="${esc(n.photo.src)}" alt="${esc(n.photo.alt||"")}" loading="${i<2?"eager":"lazy"}" decoding="async" onerror="this.remove()"><span class="cat">${esc(c.name)}</span><a class="cred" href="${esc(n.photo.page)}" target="_blank" rel="noopener">資料写真：${esc(n.photo.credit||"Wikimedia Commons")} / ${esc(n.photo.license)}</a></div>`
+      :`<div class="art">${art(n.cat,i*7+n.title.length)}<span class="cat">${esc(c.name)}</span></div>`}
     <div class="body">
       <h2>${esc(n.title)}</h2>
       <p>${esc(n.summary)}</p>
