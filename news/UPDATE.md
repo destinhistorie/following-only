@@ -67,14 +67,15 @@ python3 -I -c "import json;d=json.load(open('news/news.json'));print(len(d['item
 
 ## 5. 公開する
 
-- `get_artifact` で slug の現在の version を取得する。
-- `publish_files` で `mode: "replace"` を指定し、`news/index.html`（as `index.html`）、`news/news.json`（as `news.json`）、`news/img/` の全ファイル（as `img/<name>.jpg`）を送る。base_version は取得した version、label は日付（例 "12/5"）にする。
-- `get_artifact` が返す read が owner 以外（users / org / public）なら、その値を `shared_live` に渡す。
+- アーティファクトのツールで、slug `6bfebe7a-2a20-40ca-aea6-84704d81a24f` の既存ページを更新する。新しいページは作らない。
+- `publish_files` がある場合：`get_artifact` で現在の version を取り、`mode: "replace"` で `news/index.html`（as `index.html`）、`news/news.json`（as `news.json`）、`news/img/` の全ファイル（as `img/<name>.jpg`）を送る。read が owner 以外なら `shared_live` にその値を渡す。
+- `publish_files` が無く `Artifact` ツールしか無い場合：まず公開中の版を読んでから、同じファイル一式を送り、前日の画像は削除する。
+- 自動実行（定期タスク）のときは、コミットも push もしない。ページの公開がゴールで、リポジトリはコードの置き場所として使う。
 
-## 6. コミットして push する
+## 6. 手で更新したとき
+
+push できる環境なら、記録として残してよい:
 
 ```sh
 git add news && git commit -m "News update for 2026-12-05" && git push -u origin claude/vertical-news-scroll-site-698i7m
 ```
-
-push がネットワークエラーで失敗したら、間隔を空けて最大4回まで再試行する。403 は権限の問題なので再試行せず、結果の報告にそう書く。
