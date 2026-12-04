@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>タテ読みニュース</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 速報の軽さと朝刊の確かさ。1画面1ニュース、読み切ったら次へ。
+   IDEA: 刷り上がったばかりの号外を、指で1枚ずつめくっていく束。
+   PICTURE: 各カードの上半分に、分野ごとの図版（相場の線、回路、地球の経線、日の丸、舞台の光、波）。
+   COLOUR and TYPE: 分野色のベタ面を画面端まで。見出しは Noto Serif JP 900、本文は Noto Sans JP。
+   LAYOUT: 縦100dvhのスナップ。右に操作レール、上に日付と分野チップ、下に進捗。広い画面は中央に縦長の束。 */
+:root{color-scheme:light dark;--bg:light-dark(#ecebe6,#0c0d10);--paper:light-dark(#fffdf8,#16171b);--ink:light-dark(#141414,#f1efe9);--mute:light-dark(#5c5b57,#a7a59f);--rule:light-dark(#d9d6cc,#2b2c31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP","Hiragino Sans",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+.app{position:relative;height:100dvh;max-width:520px;margin:0 auto;background:var(--paper);box-shadow:0 0 0 1px var(--rule)}
+.top{position:absolute;inset:0 0 auto;z-index:5;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;display:grid;gap:8px;pointer-events:none}
+.top>*{pointer-events:auto}
+.mast{display:flex;align-items:baseline;justify-content:space-between;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.mast b{font:900 20px/1 "Noto Serif JP",serif;letter-spacing:.02em}
+.mast span{font-size:13px;opacity:.9}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;border-radius:999px;padding:6px 12px;min-height:34px;font-size:13px;font-weight:700;background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.chip[aria-pressed=true]{background:#fff;color:#141414}
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.card{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,44fr) minmax(0,56fr);background:var(--paper)}
+.art{position:relative;background:var(--c);overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.cat{position:absolute;left:16px;bottom:14px;color:#fff;font-weight:700;font-size:13px;background:rgba(0,0,0,.28);padding:4px 10px;border-radius:4px}
+.body{padding:18px 72px 70px 18px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.body h2{margin:0;font:900 clamp(22px,6.2vw,29px)/1.3 "Noto Serif JP",serif;text-wrap:balance}
+.body p{margin:0;font-size:16px}
+.pt{border-left:4px solid var(--c);padding:2px 0 2px 10px;font-weight:700;font-size:15px}
+.src{margin-top:auto;font-size:13px;color:var(--mute)}
+.src a{color:inherit}
+.rail{position:absolute;right:8px;bottom:84px;display:grid;gap:12px;z-index:2}
+.rail button,.rail a{width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);display:grid;place-items:center;color:var(--ink);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.rail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rail button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.rail button[aria-pressed=true] svg{fill:currentColor}
+.rail small{display:block;text-align:center;font-size:11px;color:var(--mute);margin-top:-8px}
+.end{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 28px;gap:14px;background:#141414;color:#f1efe9}
+.end h2{font:900 30px/1.3 "Noto Serif JP",serif;margin:0}
+.end p{margin:0;color:#c9c6bd}
+.end button{border:0;background:#ffd400;color:#141414;font-weight:700;border-radius:999px;padding:12px 22px;min-height:44px}
+.bar{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:8px 14px calc(env(safe-area-inset-bottom) + 10px);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);background:linear-gradient(transparent,var(--paper) 40%)}
+.prog{flex:1;height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.nav{display:flex;gap:6px}
+.nav button{width:44px;height:36px;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}
+.toast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);z-index:9;background:#141414;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.empty{height:100dvh;display:grid;place-items:center;padding:30px;text-align:center;color:var(--mute)}
+.side{display:none}
+@media(min-width:900px){
+  .side{display:block;position:fixed;top:50%;transform:translateY(-50%);width:calc((100vw - 520px)/2 - 48px);max-width:300px;color:var(--mute);font-size:14px}
+  .side.l{left:24px;text-align:right}.side.r{right:24px}
+  .side b{display:block;color:var(--ink);font:900 26px/1.3 "Noto Serif JP",serif;margin-bottom:8px}
+  kbd{border:1px solid var(--rule);border-radius:4px;padding:0 5px;font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){.card .body>*{transition:opacity .4s,transform .4s}.card:not(.seen) .body>*{opacity:0;transform:translateY(10px)}}
+@media(max-height:620px){.body p{font-size:15px;line-height:1.55}.pt{font-size:14px}}
+</style>
+</head>
+<body>
+<aside class="side l"><b>タテ読みニュース</b>今日のニュースを、1画面に1本ずつ。スクロールしてめくってください。</aside>
+<aside class="side r"><kbd>↑</kbd> <kbd>↓</kbd> または <kbd>J</kbd> <kbd>K</kbd> で移動<br><kbd>S</kbd> で保存<br><br>要約は各報道をもとにしています。詳しくは各カードの出典へ。</aside>
+<div class="app">
+  <header class="top">
+    <div class="mast"><b>タテ読みニュース</b><span id="date">読み込み中…</span></div>
+    <nav class="chips" id="chips" aria-label="分野で絞り込む"></nav>
+  </header>
+  <main class="feed" id="feed" tabindex="-1"><div class="empty">ニュースを読み込んでいます…</div></main>
+  <footer class="bar">
+    <span id="count">0 / 0</span>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="nav"><button id="prev" aria-label="前のニュース">↑</button><button id="next" aria-label="次のニュース">↓</button></div>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+{
+const CATS={
+  all:{name:"すべて"},
+  saved:{name:"保存済み"},
+  japan:{name:"国内",c:"#c8102e"},
+  world:{name:"世界",c:"#1d4ed8"},
+  economy:{name:"経済",c:"#a85a00"},
+  tech:{name:"テック",c:"#0e6b7c"},
+  climate:{name:"気候",c:"#2f6f3e"},
+  culture:{name:"カルチャー",c:"#c2185b"}
+};
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let items=[],filter="all",saved=new Set(store.get("tn-saved",[])),cur=0,io;
+const feed=document.getElementById("feed"),chips=document.getElementById("chips");
+
+/* 分野ごとの図版。seedで少しずつ形を変える */
+function art(cat,seed){
+  let r=seed*9301+49297;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+  const W=400,H=300,w="rgba(255,255,255,";let g="";
+  if(cat==="economy"){
+    let y=150,pts=[];for(let i=0;i<=20;i++){y+=(rnd()-.5)*50;y=Math.max(60,Math.min(250,y));pts.push(`${i*20},${y.toFixed(0)}`)}
+    for(let i=0;i<20;i++)g+=`<rect x="${i*20+4}" y="${(220+rnd()*40).toFixed(0)}" width="12" height="80" fill="${w}.12)"/>`;
+    g+=`<polyline points="${pts.join(" ")}" fill="none" stroke="${w}.95)" stroke-width="5" stroke-linejoin="round"/><polygon points="0,300 ${pts.join(" ")} 400,300" fill="${w}.14)"/>`;
+  }else if(cat==="tech"){
+    for(let i=0;i<9;i++){const x=(rnd()*360).toFixed(0),y=(rnd()*260).toFixed(0);g+=`<path d="M${x} ${y}h${(60+rnd()*120).toFixed(0)}v${(rnd()*80-40).toFixed(0)}" stroke="${w}.35)" stroke-width="3" fill="none"/><circle cx="${x}" cy="${y}" r="5" fill="${w}.8)"/>`}
+    g+=`<rect x="140" y="80" width="120" height="120" rx="10" fill="${w}.18)" stroke="${w}.9)" stroke-width="4"/><rect x="170" y="110" width="60" height="60" rx="4" fill="${w}.9)"/>`;
+    for(let i=0;i<5;i++)g+=`<path d="M${158+i*21} 80v-18M${158+i*21} 200v18M140 ${98+i*21}h-18M260 ${98+i*21}h18" stroke="${w}.9)" stroke-width="4"/>`;
+  }else if(cat==="world"){
+    const cx=200+(rnd()-.5)*80,cy=170;g+=`<circle cx="${cx}" cy="${cy}" r="120" fill="${w}.14)" stroke="${w}.9)" stroke-width="4"/>`;
+    for(let i=1;i<4;i++)g+=`<ellipse cx="${cx}" cy="${cy}" rx="${i*36}" ry="120" fill="none" stroke="${w}.45)" stroke-width="2.5"/>`;
+    for(let i=-2;i<=2;i++)g+=`<ellipse cx="${cx}" cy="${cy+i*44}" rx="${Math.sqrt(14400-(i*44)**2).toFixed(0)}" ry="8" fill="none" stroke="${w}.45)" stroke-width="2.5"/>`;
+    g+=`<circle cx="${(cx-60+rnd()*120).toFixed(0)}" cy="${(cy-50+rnd()*100).toFixed(0)}" r="9" fill="#ffd400"/>`;
+  }else if(cat==="japan"){
+    g+=`<circle cx="${(150+rnd()*100).toFixed(0)}" cy="140" r="90" fill="${w}.92)"/>`;
+    for(let i=0;i<6;i++)g+=`<path d="M0 ${230+i*14}q100 ${-(10+rnd()*20).toFixed(0)} 200 0t200 0" stroke="${w}.35)" stroke-width="3" fill="none"/>`;
+  }else if(cat==="culture"){
+    for(let i=0;i<3;i++){const x=(80+i*120+(rnd()-.5)*30).toFixed(0);g+=`<polygon points="${x},0 ${x-70},300 ${+x+70},300" fill="${w}.${i===1?22:12})"/>`}
+    g+=`<rect x="0" y="250" width="400" height="50" fill="${w}.25)"/><circle cx="200" cy="205" r="26" fill="${w}.9)"/><rect x="178" y="228" width="44" height="30" rx="8" fill="${w}.9)"/>`;
+  }else{
+    for(let i=0;i<8;i++)g+=`<path d="M0 ${70+i*30}q50 -${(20+rnd()*25).toFixed(0)} 100 0t100 0t100 0t100 0" stroke="${w}.${i%3?3:8})" stroke-width="${i%3?3:5}" fill="none"/>`;
+    g+=`<circle cx="320" cy="60" r="34" fill="#ffd400"/>`;
+  }
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
+}
+const ico={
+  save:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+  copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>',
+  link:'<svg viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>'
+};
+function list(){return items.filter(n=>filter==="all"||(filter==="saved"?saved.has(n.id):n.cat===filter))}
+function renderChips(){
+  chips.innerHTML=Object.entries(CATS).filter(([k])=>k==="all"||k==="saved"||items.some(n=>n.cat===k))
+   .map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filter}">${v.name}${k==="saved"&&saved.size?" "+saved.size:""}</button>`).join("");
+}
+function render(){
+  renderChips();
+  const L=list();
+  feed.innerHTML=L.map((n,i)=>{const c=CATS[n.cat]||CATS.world;return `
+  <article class="card" id="s-${esc(n.id)}" data-i="${i}" style="--c:${c.c||"#444"}">
+    <div class="art">${art(n.cat,i*7+n.title.length)}<span class="cat">${esc(c.name)}</span></div>
+    <div class="body">
+      <h2>${esc(n.title)}</h2>
+      <p>${esc(n.summary)}</p>
+      ${n.point?`<div class="pt">${esc(n.point)}</div>`:""}
+      <div class="src">出典：<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.source)}</a></div>
+    </div>
+    <div class="rail">
+      <button data-a="save" data-id="${esc(n.id)}" aria-pressed="${saved.has(n.id)}" aria-label="保存">${ico.save}</button><small>保存</small>
+      <button data-a="copy" data-id="${esc(n.id)}" aria-label="見出しとリンクをコピー">${ico.copy}</button><small>コピー</small>
+      <a href="${esc(n.url)}" target="_blank" rel="noopener" aria-label="元の記事を開く">${ico.link}</a><small>記事</small>
+    </div>
+  </article>`}).join("")+`
+  <section class="card end" data-i="${L.length}">
+    <h2>${L.length?"今日はここまで":filter==="saved"?"保存したニュースはまだありません":"該当するニュースはありません"}</h2>
+    <p>${L.length?`${L.length}本のニュースを読みました。<br>明日の朝、また更新されます。`:"右の保存ボタンで、あとで読みたいニュースを残せます。"}</p>
+    <button data-a="top">最初に戻る</button>
+  </section>`;
+  cur=0;feed.scrollTop=0;observe();update();
+}
+function observe(){
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("seen");cur=+e.target.dataset.i;update()}},{root:feed,threshold:.6});
+  feed.querySelectorAll(".card").forEach(c=>io.observe(c));
+}
+function update(){
+  const n=list().length,shown=Math.min(cur+1,n);
+  document.getElementById("count").textContent=`${shown} / ${n}`;
+  document.getElementById("prog").style.width=(n?Math.min(cur+1,n)/n*100:0)+"%";
+}
+function go(d){const cs=feed.querySelectorAll(".card");const t=cs[Math.max(0,Math.min(cs.length-1,cur+d))];if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+let tt;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1400)}
+function toggleSave(id,btn){
+  saved.has(id)?saved.delete(id):saved.add(id);store.set("tn-saved",[...saved]);
+  if(btn)btn.setAttribute("aria-pressed",saved.has(id));renderChips();toast(saved.has(id)?"保存しました":"保存を外しました");
+}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.f;store.set("tn-filter",filter);render()});
+feed.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  if(b.dataset.a==="top"){feed.scrollTo({top:0});return}
+  const n=items.find(x=>x.id===b.dataset.id);if(!n)return;
+  if(b.dataset.a==="save")toggleSave(n.id,b);
+  if(b.dataset.a==="copy"){try{await navigator.clipboard.writeText(`${n.title}\n${n.url}`);toast("コピーしました")}catch(err){toast("コピーできませんでした")}}
+});
+document.getElementById("prev").onclick=()=>go(-1);
+document.getElementById("next").onclick=()=>go(1);
+addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea"))return;
+  if(["ArrowDown","j","PageDown"].includes(e.key)){e.preventDefault();go(1)}
+  else if(["ArrowUp","k","PageUp"].includes(e.key)){e.preventDefault();go(-1)}
+  else if(e.key==="s"){const n=list()[cur];if(n)toggleSave(n.id,feed.querySelector(`#s-${CSS.escape(n.id)} [data-a=save]`))}
+});
+fetch("news.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  items=Array.isArray(d.items)?d.items:[];
+  document.getElementById("date").textContent=d.label||d.date||"";
+  const f=store.get("tn-filter","all");filter=CATS[f]?f:"all";
+  render();
+}).catch(()=>{feed.innerHTML='<div class="empty">ニュースを読み込めませんでした。<br>時間をおいて開き直してください。</div>'});
+}
+</script>
+</body>
+</html>
